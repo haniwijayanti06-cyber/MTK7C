@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Seru Menjumlahkan Bilangan Bulat - Matematika SMP VII</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #f59e0b;
+      --secondary-dark: #d97706;
+      --success: #10b981;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --radius: 18px;
+      --shadow: 0 10px 25px rgba(37, 99, 235, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER & NAVIGASI */
+    header {
+      background: linear-gradient(90deg, var(--primary), var(--purple));
+      color: white;
+      padding: 14px 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .badge-kelas {
+      background: rgba(255,255,255,0.2);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 12px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      background: rgba(255,255,255,0.18);
+      color: white;
+      border: 2px solid transparent;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      max-width: 1050px;
+      width: 94%;
+      margin: 24px auto 40px;
+      flex: 1;
+    }
+
+    .section {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      border-bottom: 3px solid #e0f2fe;
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      color: var(--purple);
+      margin: 16px 0 8px;
+    }
+
+    p {
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    /* TOMBOL UMUM */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-secondary { background: var(--secondary); color: white; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-purple { background: var(--purple); color: white; }
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    /* HALAMAN PEMBUKA */
+    .hero {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .hero-illustration {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      font-size: 2.5rem;
+      margin: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .num-bubble {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 1.8rem;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+      animation: bounce 2.2s infinite ease-in-out;
+    }
+
+    .num-bubble:nth-child(2) { animation-delay: 0.2s; }
+    .num-bubble:nth-child(3) { animation-delay: 0.4s; }
+    .num-bubble:nth-child(4) { animation-delay: 0.6s; }
+    .num-bubble:nth-child(5) { animation-delay: 0.8s; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .cp-box {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 12px;
+      text-align: left;
+      max-width: 760px;
+      margin: 20px auto;
+    }
+
+    .cp-box ul {
+      margin-left: 20px;
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    /* GRID KARTU */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .card-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    /* MATERI: BENDA KONKRET & GARIS BILANGAN */
+    .visual-equation {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #fefce8;
+      border: 2px dashed #f59e0b;
+      padding: 18px;
+      border-radius: 16px;
+      margin: 14px 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .item-group {
+      background: white;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+
+    .number-line-wrap {
+      overflow-x: auto;
+      padding: 16px 8px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    /* ANIMASI INTERAKTIF */
+    .anim-stage {
+      background: linear-gradient(180deg, #ecfeff 0%, #ffffff 100%);
+      border: 3px solid #06b6d4;
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .anim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    select, input[type="text"], textarea {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .anim-canvas {
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .emoji-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 2.3rem;
+    }
+
+    .pop-item {
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* GAME & KUIS */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #eff6ff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .opt-btn {
+      background: white;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .opt-btn.correct {
+      background: #d1fae5;
+      border-color: var(--success);
+      color: #065f46;
+    }
+
+    .opt-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: #d1fae5; color: #065f46; border-left: 5px solid var(--success); }
+    .feedback-box.err { background: #fee2e2; color: #991b1b; border-left: 5px solid var(--danger); }
+
+    /* REFLEKSI & SUMBER BELAJAR */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-group textarea, .form-group input {
+      width: 100%;
+    }
+
+    .config-panel {
+      background: #f1f5f9;
+      border: 2px dashed #94a3b8;
+      padding: 16px;
+      border-radius: 14px;
+      margin-top: 18px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.55rem; }
+      .section { padding: 18px; }
+      .nav-btn { font-size: 0.8rem; padding: 7px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER & NAVIGASI -->
+  <header>
+    <div class="header-top">
+      <div class="brand">🧮 MPI Matematika SMP</div>
+      <div class="badge-kelas">Kelas VII • Bilangan Bulat Positif (&lt; 10)</div>
+    </div>
+    <nav id="mainNav">
+      <button class="nav-btn active" onclick="showSection('pembuka', this)">🏠 Beranda</button>
+      <button class="nav-btn" onclick="showSection('petunjuk', this)">🧭 Petunjuk</button>
+      <button class="nav-btn" onclick="showSection('materi', this)">📘 Materi</button>
+      <button class="nav-btn" onclick="showSection('animasi', this)">🎬 Animasi</button>
+      <button class="nav-btn" onclick="showSection('game', this)">🎮 Game</button>
+      <button class="nav-btn" onclick="showSection('kuis', this)">📝 Kuis</button>
+      <button class="nav-btn" onclick="showSection('refleksi', this)">💭 Refleksi</button>
+      <button class="nav-btn" onclick="showSection('sumber', this)">🔗 Sumber & Rekap</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="pembuka" class="section active">
+      <div class="hero">
+        <span style="background:#fef3c7; color:#b45309; padding:6px 14px; border-radius:99px; font-weight:700; font-size:0.9rem;">
+          Mata Pelajaran: Matematika • Fase D / Kelas VII SMP
+        </span>
+        <h1 style="margin-top:14px;">PETUALANGAN SERU MENJUMLAHKAN BILANGAN BULAT</h1>
+        <p style="font-size:1.1rem; color:var(--muted); max-width:680px; margin:0 auto;">
+          Ayo belajar konsep penjumlahan bilangan bulat positif kurang dari 10 dengan visualisasi benda nyata, garis bilangan, animasi interaktif, dan permainan seru!
+        </p>
+
+        <div class="hero-illustration">
+          <div class="num-bubble" style="background:#ef4444;">2</div>
+          <div class="num-bubble" style="background:#f59e0b;">+</div>
+          <div class="num-bubble" style="background:#10b981;">5</div>
+          <div class="num-bubble" style="background:#8b5cf6;">=</div>
+          <div class="num-bubble" style="background:#2563eb;">7</div>
+        </div>
+
+        <button class="btn btn-primary" style="font-size:1.15rem; padding:15px 32px; margin-top:8px;" onclick="showSection('petunjuk', document.querySelectorAll('.nav-btn')[1])">
+          🚀 MULAI BELAJAR
+        </button>
+
+        <div class="cp-box">
+          <strong>🎯 Capaian Pembelajaran:</strong>
+          <p style="margin-bottom:8px;">Peserta didik memahami operasi penjumlahan bilangan bulat positif kurang dari 10.</p>
+          <strong>📌 Tujuan Pembelajaran:</strong>
+          <ul>
+            <li>Mengenali bilangan bulat positif dengan tepat.</li>
+            <li>Memahami konsep penjumlahan bilangan bulat positif melalui benda konkret & garis bilangan.</li>
+            <li>Menyelesaikan operasi penjumlahan dua bilangan bulat positif dengan hasil kurang dari 10.</li>
+            <li>Menyelesaikan soal cerita kontekstual sederhana dalam kehidupan sehari-hari.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MENU PETUNJUK -->
+    <section id="petunjuk" class="section">
+      <h2>🧭 Petunjuk Penggunaan Media</h2>
+      <p>Selamat datang, Petualang Matematika! Ikuti panduan singkat di bawah ini agar belajarmu berjalan lancar dan menyenangkan:</p>
+
+      <div class="grid-2">
+        <div class="card-box">
+          <h3>1. Navigasi Menu Atas</h3>
+          <p>Gunakan tombol-tombol di bagian atas layar untuk berpindah antar halaman kapan saja:</p>
+          <ul style="margin-left:18px; line-height:1.7;">
+            <li><strong>🏠 Beranda:</strong> Halaman awal & tujuan belajar.</li>
+            <li><strong>📘 Materi:</strong> Penjelasan konsep, benda konkret, dan garis bilangan.</li>
+            <li><strong>🎬 Animasi:</strong> Simulasi penjumlahan bertahap dengan buah & benda.</li>
+            <li><strong>🎮 Game:</strong> Permainan <em>"Ayo Berhitung!"</em> (10 level bertahap).</li>
+            <li><strong>📝 Kuis:</strong> Evaluasi akhir 10 soal lengkap dengan nilai & pembahasan.</li>
+          </ul>
+        </div>
+
+        <div class="card-box">
+          <h3>2. Cara Bermain & Mengerjakan Kuis</h3>
+          <ul style="margin-left:18px; line-height:1.7;">
+            <li>Baca setiap soal dengan teliti, lalu klik pilihan jawaban <strong>A, B, C, atau D</strong>.</li>
+            <li>Pada <strong>Game</strong>, kamu akan langsung mendapat umpan balik dan penjelasan jika jawaban belum tepat.</li>
+            <li>Pada <strong>Kuis Evaluasi</strong>, masukkan nama dan kelasmu terlebih dahulu sebelum memulai agar nilaimu tercatat.</li>
+            <li>Kamu dapat mengulang Game maupun Kuis kapan saja dengan tombol <strong>Ulangi</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:22px; text-align:right;">
+        <button class="btn btn-primary" onclick="showSection('materi', document.querySelectorAll('.nav-btn')[2])">
+          Lanjut ke Materi 📘 ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. MENU MATERI -->
+    <section id="materi" class="section">
+      <h2>📘 Materi: Penjumlahan Bilangan Bulat Positif (&lt; 10)</h2>
+
+      <h3>1. Mengenal Bilangan Bulat Positif</h3>
+      <p>
+        <strong>Bilangan bulat positif</strong> adalah bilangan bulat yang nilainya lebih besar dari nol (0) dan berada di sebelah kanan nol pada garis bilangan. Contoh bilangan bulat positif kurang dari 10 adalah:
+        <span style="background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:8px; font-weight:700;">1, 2, 3, 4, 5, 6, 7, 8, 9</span>.
+      </p>
+
+      <h3>2. Simbol Penting dalam Penjumlahan</h3>
+      <div class="grid-2">
+        <div class="card-box" style="text-align:center;">
+          <div style="font-size:2.4rem; font-weight:800; color:var(--secondary);">+</div>
+          <strong>Tanda Tambah (Plus)</strong>
+          <p style="margin-top:6px;">Artinya menggabungkan, menambah, atau melangkah ke arah kanan pada garis bilangan.</p>
+        </div>
+        <div class="card-box" style="text-align:center;">
+          <div style="font-size:2.4rem; font-weight:800; color:var(--success);">=</div>
+          <strong>Tanda Sama Dengan</strong>
+          <p style="margin-top:6px;">Menunjukkan hasil akhir setelah dua kelompok bilangan digabungkan.</p>
+        </div>
+      </div>
+
+      <h3>3. Konsep Penjumlahan dengan Benda Konkret</h3>
+      <p>Menjumlahkan berarti menggabungkan dua kumpulan benda menjadi satu kumpulan yang lebih banyak. Perhatikan contoh <strong>3 + 4 = 7</strong>:</p>
+      <div class="visual-equation">
+        <div class="item-group">🍎🍎🍎<br><small>3 Apel</small></div>
+        <div style="font-size:2rem; color:var(--secondary);">+</div>
+        <div class="item-group">🍎🍎🍎🍎<br><small>4 Apel</small></div>
+        <div style="font-size:2rem; color:var(--success);">=</div>
+        <div class="item-group" style="border:2px solid var(--success);">🍎🍎🍎🍎🍎🍎🍎<br><small>Total 7 Apel</small></div>
+      </div>
+
+      <h3>4. Visualisasi Menggunakan Garis Bilangan</h3>
+      <p>Pada garis bilangan, penjumlahan bilangan positif dilakukan dengan <strong>melangkah ke kanan</strong>. Contoh: <strong>2 + 5 = 7</strong> (mulai dari 0, maju 2 langkah ke kanan sampai 2, lalu maju lagi 5 langkah ke kanan hingga berhenti di angka 7).</p>
+      <div class="number-line-wrap">
+        <svg width="620" height="135" viewBox="0 0 620 135">
+          <!-- Garis utama -->
+          <line x1="30" y1="90" x2="590" y2="90" stroke="#334155" stroke-width="3" />
+          <polygon points="595,90 583,84 583,96" fill="#334155" />
+          <!-- Lengkung lompatan 0 ke 2 -->
+          <path d="M 55 85 Q 110 35 165 85" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="5,3"/>
+          <text x="110" y="50" text-anchor="middle" fill="#d97706" font-weight="bold" font-size="14">+2 langkah</text>
+          <!-- Lengkung lompatan 2 ke 7 -->
+          <path d="M 165 85 Q 302 10 440 85" fill="none" stroke="#10b981" stroke-width="3"/>
+          <text x="302" y="34" text-anchor="middle" fill="#059669" font-weight="bold" font-size="14">+5 langkah</text>
+          <!-- Titik angka 0 - 9 -->
+          <g font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">
+            <circle cx="55" cy="90" r="5" fill="#2563eb"/><text x="55" y="115">0</text>
+            <circle cx="110" cy="90" r="4" fill="#64748b"/><text x="110" y="115">1</text>
+            <circle cx="165" cy="90" r="5" fill="#f59e0b"/><text x="165" y="115">2</text>
+            <circle cx="220" cy="90" r="4" fill="#64748b"/><text x="220" y="115">3</text>
+            <circle cx="275" cy="90" r="4" fill="#64748b"/><text x="275" y="115">4</text>
+            <circle cx="330" cy="90" r="4" fill="#64748b"/><text x="330" y="115">5</text>
+            <circle cx="385" cy="90" r="4" fill="#64748b"/><text x="385" y="115">6</text>
+            <circle cx="440" cy="90" r="6" fill="#10b981"/><text x="440" y="115" fill="#059669">7</text>
+            <circle cx="495" cy="90" r="4" fill="#64748b"/><text x="495" y="115">8</text>
+            <circle cx="550" cy="90" r="4" fill="#64748b"/><text x="550" y="115">9</text>
+          </g>
+        </svg>
+      </div>
+
+      <h3>5. Contoh Soal & Pembahasan</h3>
+      <div class="card-box">
+        <p><strong>Contoh Soal:</strong> Rani memiliki 4 pensil warna di kotak pensilnya. Ibu membelikan 5 pensil warna lagi untuk Rani. Berapa jumlah seluruh pensil warna Rani sekarang?</p>
+        <p style="margin-bottom:0;"><strong>Pembahasan:</strong><br>
+        Diketahui: Pensil awal = 4, pensil tambahan = 5.<br>
+        Kalimat matematika: <strong>4 + 5 = 9</strong>.<br>
+        Jadi, jumlah seluruh pensil warna Rani sekarang adalah <strong>9 pensil</strong>.</p>
+      </div>
+
+      <div style="margin-top:22px; text-align:right;">
+        <button class="btn btn-purple" onclick="showSection('animasi', document.querySelectorAll('.nav-btn')[3])">
+          Coba Animasi Benda Konkret 🎬 ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. MENU VIDEO / ANIMASI INTERAKTIF -->
+    <section id="animasi" class="section">
+      <h2>🎬 Animasi Penjumlahan Benda Konkret</h2>
+      <p>Pilih jenis benda dan dua bilangan positif (dengan jumlah maksimal 9), lalu klik <strong>Putar Animasi</strong> untuk melihat proses penggabungannya secara bertahap!</p>
+
+      <div class="anim-stage">
+        <div class="anim-controls">
+          <label><strong>Benda:</strong>
+            <select id="animObj">
+              <option value="🍎">🍎 Apel</option>
+              <option value="⚽">⚽ Bola</option>
+              <option value="✏️">✏️ Pensil</option>
+              <option value="⭐">⭐ Bintang</option>
+            </select>
+          </label>
+
+          <label><strong>Bilangan 1:</strong>
+            <select id="animNum1">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+
+          <span style="font-size:1.4rem; font-weight:800;">+</span>
+
+          <label><strong>Bilangan 2:</strong>
+            <select id="animNum2">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+            </select>
+          </label>
+
+          <button class="btn btn-primary" onclick="runStepAnimation()">▶️ Putar Animasi</button>
+        </div>
+
+        <div id="animStatus" style="font-weight:700; color:var(--primary-dark); margin-bottom:12px;">
+          Siap memulai simulasi! Klik tombol "Putar Animasi".
+        </div>
+
+        <div class="anim-canvas" id="animCanvas">
+          <div style="font-size:3rem;">🍎🍎🍎 + 🍎🍎🍎🍎 = ?</div>
+        </div>
+      </div>
+
+      <div style="margin-top:22px; text-align:right;">
+        <button class="btn btn-secondary" onclick="showSection('game', document.querySelectorAll('.nav-btn')[4])">
+          Mainkan Game "Ayo Berhitung!" 🎮 ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. MENU GAME INTERAKTIF -->
+    <section id="game" class="section">
+      <h2>🎮 Game Interaktif: "Ayo Berhitung!"</h2>
+      <p>Jawab 10 tantangan penjumlahan bilangan bulat positif dengan tingkat kesulitan bertahap. Setiap jawaban benar mendapat <strong>+10 poin</strong>!</p>
+
+      <div class="status-bar">
+        <span>Soal: <span id="gameProgress">1 / 10</span></span>
+        <span>Level: <span id="gameLevel" style="color:var(--purple);">Mudah</span></span>
+        <span>Skor: <span id="gameScore" style="color:var(--success);">0</span></span>
+      </div>
+
+      <div id="gameContainer" class="question-card">
+        <div class="question-text" id="gameQuestion">Memuat soal...</div>
+        <div class="options-grid" id="gameOptions"></div>
+        <div class="feedback-box" id="gameFeedback"></div>
+        <div style="margin-top:16px; text-align:right;">
+          <button class="btn btn-primary" id="gameNextBtn" style="display:none;" onclick="nextGameQuestion()">Soal Berikutnya ➔</button>
+        </div>
+      </div>
+
+      <div id="gameResult" style="display:none; text-align:center; padding:20px;">
+        <h3>🎉 Permainan Selesai!</h3>
+        <p style="font-size:1.3rem; font-weight:800;">Skor Akhir Kamu: <span id="finalGameScore" style="color:var(--primary);">0</span> / 100</p>
+        <p id="gameEndMsg"></p>
+        <div style="margin-top:16px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-secondary" onclick="initGame()">🔄 Ulangi Permainan</button>
+          <button class="btn btn-success" onclick="showSection('kuis', document.querySelectorAll('.nav-btn')[5])">Lanjut ke Kuis Evaluasi 📝</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MENU KUIS EVALUASI -->
+    <section id="kuis" class="section">
+      <h2>📝 Kuis Evaluasi Akhir (10 Soal)</h2>
+
+      <!-- Identitas Siswa -->
+      <div id="quizIntro" class="card-box">
+        <p>Masukkan identitasmu terlebih dahulu sebelum mengerjakan kuis evaluasi:</p>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="studentName">Nama Lengkap Peserta Didik:</label>
+            <input type="text" id="studentName" placeholder="Contoh: Budi Santoso" />
+          </div>
+          <div class="form-group">
+            <label for="studentClass">Kelas:</label>
+            <input type="text" id="studentClass" value="VII-A" placeholder="Contoh: VII-A" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="startQuiz()">Mulai Kuis Sekarang ✍️</button>
+      </div>
+
+      <!-- Area Soal Kuis -->
+      <div id="quizArea" style="display:none;">
+        <div class="status-bar">
+          <span>Peserta: <span id="displayStudentName">-</span></span>
+          <span>Nomor: <span id="quizProgress">1 / 10</span></span>
+        </div>
+
+        <div class="question-card">
+          <div class="question-text" id="quizQuestion"></div>
+          <div class="options-grid" id="quizOptions"></div>
+        </div>
+      </div>
+
+      <!-- Hasil & Pembahasan Kuis -->
+      <div id="quizResult" style="display:none;">
+        <div class="cp-box" style="text-align:center;">
+          <h3>📊 Hasil Evaluasi Belajar</h3>
+          <p style="font-size:1.1rem;">Nama: <strong id="resName"></strong> (<span id="resClass"></span>)</p>
+          <div style="font-size:2.6rem; font-weight:800; color:var(--primary); margin:8px 0;">
+            Nilai: <span id="resScore">0</span>
+          </div>
+          <p id="resMotivation" style="font-weight:700; font-size:1.05rem;"></p>
+          <p id="syncStatus" style="font-size:0.9rem; color:var(--muted);"></p>
+
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
+            <button class="btn btn-secondary" onclick="resetQuiz()">🔄 Ulangi Kuis</button>
+            <button class="btn btn-success" onclick="copyResultSummary()">📋 Salin Hasil untuk Spreadsheet</button>
+            <button class="btn btn-purple" onclick="showSection('refleksi', document.querySelectorAll('.nav-btn')[6])">Isi Refleksi 💭</button>
+          </div>
+        </div>
+
+        <h3>🔍 Pembahasan Lengkap Jawaban</h3>
+        <div id="quizReviewList"></div>
+      </div>
+    </section>
+
+    <!-- 7. MENU REFLEKSI -->
+    <section id="refleksi" class="section">
+      <h2>💭 Refleksi Pembelajaran</h2>
+      <p>Ceritakan pengalaman belajarmu hari ini dengan jujur!</p>
+
+      <div class="form-group">
+        <label>1. Apa yang sudah kamu pelajari hari ini?</label>
+        <textarea id="ref1" rows="3" placeholder="Tuliskan konsep atau hal baru yang kamu pahami..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>2. Bagian mana yang paling kamu sukai dari media pembelajaran ini?</label>
+        <textarea id="ref2" rows="3" placeholder="Misalnya: animasi apel, permainan Ayo Berhitung, atau garis bilangan..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>3. Apakah kamu sudah memahami penjumlahan bilangan bulat positif kurang dari 10?</label>
+        <select id="ref3" style="width:100%;">
+          <option value="Sangat Paham">😄 Sangat Paham — Saya bisa mengerjakannya dengan mudah!</option>
+          <option value="Cukup Paham">🙂 Cukup Paham — Saya paham, tapi perlu sedikit latihan lagi.</option>
+          <option value="Perlu Bimbingan">🤔 Masih Bingung — Saya ingin bertanya kepada guru.</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" onclick="saveReflection()">💾 Simpan Refleksi</button>
+      <div id="refOutput" class="feedback-box ok" style="margin-top:14px;"></div>
+    </section>
+
+    <!-- 8. MENU SUMBER BELAJAR & INTEGRASI GOOGLE -->
+    <section id="sumber" class="section">
+      <h2>🔗 Sumber Belajar & Pencatatan Hasil (Google Workspace)</h2>
+      <p>Gunakan tautan di bawah ini untuk membuka bahan bacaan tambahan di <strong>Google Docs</strong> dan melihat/mencatat rekap nilai di <strong>Google Spreadsheet</strong>.</p>
+
+      <div class="grid-2">
+        <div class="card-box">
+          <h3>📄 Bahan Bacaan & LKPD</h3>
+          <p>Buka ringkasan materi dan lembar latihan tambahan melalui Google Docs yang disediakan guru.</p>
+          <a id="linkDocs" href="https://docs.google.com" target="_blank" class="btn btn-primary" style="width:100%;">
+            📘 Buka Google Docs Materi
+          </a>
+        </div>
+
+        <div class="card-box">
+          <h3>📊 Rekap Hasil Evaluasi</h3>
+          <p>Buka Google Spreadsheet untuk melihat daftar nilai kelas atau menempelkan hasil belajarmu.</p>
+          <a id="linkSheets" href="https://sheets.google.com" target="_blank" class="btn btn-success" style="width:100%;">
+            📗 Buka Google Spreadsheet
+          </a>
+        </div>
+      </div>
+
+      <!-- Ringkasan Hasil Belajar Terakhir untuk Dicatat -->
+      <div class="card-box" style="margin-top:18px; background:#fffbeb; border-color:#f59e0b;">
+        <h3>🧾 Kartu Rekap Hasil Belajar Terakhir</h3>
+        <p id="latestRecordText">Belum ada nilai kuis yang tersimpan pada sesi ini. Silakan kerjakan <strong>Kuis Evaluasi</strong> terlebih dahulu.</p>
+        <button class="btn btn-outline" onclick="copyResultSummary()">📋 Salin Teks Rekap Nilai</button>
+      </div>
+
+      <!-- Panel Pengaturan Tautan untuk Guru -->
+      <div class="config-panel">
+        <h3>⚙️ Pengaturan Tautan Guru (Opsional)</h3>
+        <p style="font-size:0.92rem; color:var(--muted);">
+          Guru dapat menempelkan tautan Google Docs, Google Spreadsheet, dan URL Web App Google Apps Script di bawah ini agar tombol langsung mengarah ke dokumen kelas:
+        </p>
+        <div class="form-group">
+          <label>Tautan Google Docs (Bahan Bacaan):</label>
+          <input type="text" id="cfgDocsUrl" placeholder="https://docs.google.com/document/d/..." />
+        </div>
+        <div class="form-group">
+          <label>Tautan Google Spreadsheet (Rekap Nilai):</label>
+          <input type="text" id="cfgSheetsUrl" placeholder="https://docs.google.com/spreadsheets/d/..." />
+        </div>
+        <div class="form-group">
+          <label>URL Google Apps Script Web App (Otomatis Kirim Nilai ke Spreadsheet):</label>
+          <input type="text" id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <button class="btn btn-purple" onclick="saveTeacherConfig()">Simpan Pengaturan Tautan</button>
+        <span id="cfgMsg" style="margin-left:10px; font-weight:700; color:var(--success);"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Media Pembelajaran Interaktif Matematika Kelas VII SMP • Tema: Penjumlahan Bilangan Bulat Positif (&lt; 10)
+  </footer>
+
+  <script>
+    /* ================= NAVIGASI HALAMAN ================= */
+    function showSection(sectionId, btnEl) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ================= ANIMASI BENDA KONKRET ================= */
+    const num1Sel = document.getElementById('animNum1');
+    const num2Sel = document.getElementById('animNum2');
+
+    // Pastikan jumlah bilangan 1 + bilangan 2 selalu kurang dari 10
+    function updateNum2Options() {
+      const n1 = parseInt(num1Sel.value);
+      const maxN2 = 9 - n1;
+      const currentN2 = parseInt(num2Sel.value);
+      num2Sel.innerHTML = '';
+      for (let i = 1; i <= maxN2; i++) {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = i;
+        if (i === Math.min(currentN2, maxN2)) opt.selected = true;
+        num2Sel.appendChild(opt);
+      }
+    }
+    num1Sel.addEventListener('change', updateNum2Options);
+    updateNum2Options();
+
+    let animTimers = [];
+    function runStepAnimation() {
+      animTimers.forEach(t => clearTimeout(t));
+      animTimers = [];
+
+      const emoji = document.getElementById('animObj').value;
+      const n1 = parseInt(num1Sel.value);
+      const n2 = parseInt(num2Sel.value);
+      const total = n1 + n2;
+
+      const status = document.getElementById('animStatus');
+      const canvas = document.getElementById('animCanvas');
+      canvas.innerHTML = '';
+
+      status.textContent = `Langkah 1: Siapkan kelompok pertama sebanyak ${n1} benda...`;
+      const row1 = document.createElement('div');
+      row1.className = 'emoji-row';
+      canvas.appendChild(row1);
+
+      for (let i = 0; i < n1; i++) {
+        animTimers.push(setTimeout(() => {
+          const span = document.createElement('span');
+          span.className = 'pop-item';
+          span.textContent = emoji;
+          row1.appendChild(span);
+        }, i * 250));
+      }
+
+      const tStep2 = n1 * 250 + 400;
+      animTimers.push(setTimeout(() => {
+        status.textContent = `Langkah 2: Tambahkan (+) kelompok kedua sebanyak ${n2} benda...`;
+        const plus = document.createElement('div');
+        plus.style.fontSize = '1.8rem';
+        plus.style.fontWeight = '800';
+        plus.style.color = '#d97706';
+        plus.textContent = `+ (${n2} lagi)`;
+        canvas.appendChild(plus);
+
+        const row2 = document.createElement('div');
+        row2.className = 'emoji-row';
+        canvas.appendChild(row2);
+
+        for (let j = 0; j < n2; j++) {
+          animTimers.push(setTimeout(() => {
+            const span = document.createElement('span');
+            span.className = 'pop-item';
+            span.textContent = emoji;
+            row2.appendChild(span);
+          }, j * 250));
+        }
+      }, tStep2));
+
+      const tStep3 = tStep2 + n2 * 250 + 500;
+      animTimers.push(setTimeout(() => {
+        status.textContent = `Langkah 3: Gabungkan semuanya! ${n1} + ${n2} = ${total}`;
+        const resBox = document.createElement('div');
+        resBox.className = 'pop-item';
+        resBox.style.background = '#d1fae5';
+        resBox.style.border = '2px solid #10b981';
+        resBox.style.padding = '12px 20px';
+        resBox.style.borderRadius = '14px';
+        resBox.style.fontWeight = '800';
+        resBox.style.fontSize = '1.3rem';
+        resBox.style.color = '#065f46';
+        resBox.innerHTML = `${emoji.repeat(total)}<br>Hasil Akhir: ${n1} + ${n2} = ${total}`;
+        canvas.appendChild(resBox);
+      }, tStep3));
+    }
+
+    /* ================= DATA SOAL GAME (10 SOAL BERTAHAP) ================= */
+    const gameQuestions = [
+      { level: "Mudah", q: "1 + 2 = ...", opts: ["2", "3", "4", "5"], ans: 1, exp: "1 benda ditambah 2 benda digabungkan menjadi 3 benda." },
+      { level: "Mudah", q: "2 + 2 = ...", opts: ["3", "4", "5", "6"], ans: 1, exp: "Mulai dari angka 2, maju 2 langkah ke kanan menjadi 4." },
+      { level: "Mudah", q: "3 + 1 = ...", opts: ["4", "5", "2", "6"], ans: 0, exp: "Bilangan bulat tepat setelah 3 adalah 4 (3 + 1 = 4)." },
+      { level: "Sedang", q: "3 + 3 = ...", opts: ["5", "6", "7", "8"], ans: 1, exp: "3 apel ditambah 3 apel sama dengan 6 apel." },
+      { level: "Sedang", q: "4 + 2 = ...", opts: ["5", "6", "7", "8"], ans: 1, exp: "Dari angka 4 melangkah 2 satuan ke kanan berhenti di 6." },
+      { level: "Sedang", q: "2 + 5 = ...", opts: ["6", "7", "8", "9"], ans: 1, exp: "2 ditambah 5 sama dengan 7." },
+      { level: "Sedang", q: "4 + 4 = ...", opts: ["6", "7", "8", "9"], ans: 2, exp: "4 bola ditambah 4 bola menghasilkan 8 bola." },
+      { level: "Tantangan", q: "5 + 3 = ...", opts: ["7", "8", "9", "6"], ans: 1, exp: "5 langkah ke kanan ditambah 3 langkah ke kanan berhenti di angka 8." },
+      { level: "Tantangan", q: "6 + 3 = ...", opts: ["8", "9", "7", "10"], ans: 1, exp: "6 ditambah 3 menghasilkan bilangan bulat positif terbesar di bawah 10, yaitu 9." },
+      { level: "Tantangan", q: "4 + 5 = ...", opts: ["7", "8", "9", "6"], ans: 2, exp: "4 + 5 = 9. Hasilnya masih kurang dari 10!" }
+    ];
+
+    let gIdx = 0;
+    let gScore = 0;
+
+    function initGame() {
+      gIdx = 0;
+      gScore = 0;
+      document.getElementById('gameResult').style.display = 'none';
+      document.getElementById('gameContainer').style.display = 'block';
+      renderGameQuestion();
+    }
+
+    function renderGameQuestion() {
+      const item = gameQuestions[gIdx];
+      document.getElementById('gameProgress').textContent = `${gIdx + 1} / ${gameQuestions.length}`;
+      document.getElementById('gameLevel').textContent = item.level;
+      document.getElementById('gameScore').textContent = gScore;
+      document.getElementById('gameQuestion').textContent = `${gIdx + 1}. Berapakah hasil dari ${item.q}`;
+
+      const fb = document.getElementById('gameFeedback');
+      fb.className = 'feedback-box';
+      fb.textContent = '';
+      document.getElementById('gameNextBtn').style.display = 'none';
+
+      const optWrap = document.getElementById('gameOptions');
+      optWrap.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      item.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<strong>${letters[i]}.</strong> ${optText}`;
+        btn.onclick = () => checkGameAnswer(i, btn);
+        optWrap.appendChild(btn);
+      });
+    }
+
+    function checkGameAnswer(selectedIdx, btnEl) {
+      const item = gameQuestions[gIdx];
+      const allBtns = document.querySelectorAll('#gameOptions .opt-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById('gameFeedback');
+      if (selectedIdx === item.ans) {
+        btnEl.classList.add('correct');
+        gScore += 10;
+        document.getElementById('gameScore').textContent = gScore;
+        fb.className = 'feedback-box show ok';
+        fb.innerHTML = `✅ Hebat! Jawabanmu benar (+10 poin). ${item.exp}`;
+      } else {
+        btnEl.classList.add('wrong');
+        allBtns[item.ans].classList.add('correct');
+        fb.className = 'feedback-box show err';
+        fb.innerHTML = `❌ Belum tepat. Jawaban yang benar adalah <strong>${item.opts[item.ans]}</strong>. Penjelasan: ${item.exp}`;
+      }
+
+      document.getElementById('gameNextBtn').style.display = 'inline-flex';
+    }
+
+    function nextGameQuestion() {
+      gIdx++;
+      if (gIdx < gameQuestions.length) {
+        renderGameQuestion();
+      } else {
+        document.getElementById('gameContainer').style.display = 'none';
+        document.getElementById('gameResult').style.display = 'block';
+        document.getElementById('finalGameScore').textContent = gScore;
+        document.getElementById('gameEndMsg').textContent =
+          gScore >= 80
+            ? "Luar biasa! Kamu sudah sangat mahir menjumlahkan bilangan bulat positif!"
+            : "Bagus! Terus berlatih agar semakin cepat dan teliti ya!";
+      }
+    }
+    initGame();
+
+    /* ================= DATA SOAL KUIS EVALUASI (10 SOAL) ================= */
+    const quizQuestions = [
+      { q: "Manakah di bawah ini yang merupakan kelompok bilangan bulat positif kurang dari 5?", opts: ["0, 1, 2, 3", "1, 2, 3, 4", "-1, 1, 2, 3", "1, 2, 3, 4, 5"], ans: 1, exp: "Bilangan bulat positif dimulai dari 1, dan yang kurang dari 5 adalah 1, 2, 3, 4." },
+      { q: "Hasil dari 2 + 4 adalah ...", opts: ["5", "6", "7", "8"], ans: 1, exp: "2 ditambah 4 sama dengan 6." },
+      { q: "Pada garis bilangan, jika kita berada di titik 3 lalu melangkah 4 satuan ke kanan, kita akan berhenti di angka ...", opts: ["6", "7", "8", "9"], ans: 1, exp: "Melangkah ke kanan berarti penjumlahan: 3 + 4 = 7." },
+      { q: "Hasil operasi penjumlahan 5 + 4 adalah ...", opts: ["7", "8", "9", "10"], ans: 2, exp: "5 + 4 = 9." },
+      { q: "Bilangan yang tepat untuk mengisi titik-titik pada 3 + ... = 8 adalah ...", opts: ["4", "5", "6", "3"], ans: 1, exp: "3 + 5 = 8." },
+      { q: "Andi memiliki 3 kelereng biru dan 5 kelereng merah. Jumlah seluruh kelereng Andi adalah ...", opts: ["7 kelereng", "8 kelereng", "9 kelereng", "6 kelereng"], ans: 1, exp: "Kalimat matematika: 3 + 5 = 8 kelereng." },
+      { q: "Di perpustakaan kelas terdapat 4 buku cerita dan 3 buku komik sains di atas meja. Berapa total buku di atas meja?", opts: ["6 buku", "7 buku", "8 buku", "9 buku"], ans: 1, exp: "Total buku = 4 + 3 = 7 buku." },
+      { q: "Operasi penjumlahan di bawah ini yang hasilnya sama dengan 9 adalah ...", opts: ["4 + 4", "6 + 2", "7 + 2", "5 + 3"], ans: 2, exp: "7 + 2 = 9, sedangkan 4+4=8, 6+2=8, dan 5+3=8." },
+      { q: "Siti memetik 2 buah jeruk di pagi hari dan 6 buah jeruk di sore hari. Banyak buah jeruk yang dipetik Siti seluruhnya adalah ...", opts: ["7 buah", "8 buah", "9 buah", "6 buah"], ans: 1, exp: "2 + 6 = 8 buah jeruk." },
+      { q: "Dina mempunyai 1 penghapus. Saat ulang tahun, temannya memberi hadiah 6 penghapus lagi. Jumlah penghapus Dina sekarang adalah ...", opts: ["6 penghapus", "7 penghapus", "8 penghapus", "5 penghapus"], ans: 1, exp: "1 + 6 = 7 penghapus." }
+    ];
+
+    let qIdx = 0;
+    let userQuizAnswers = [];
+    let latestRecord = null;
+
+    function startQuiz() {
+      const nameVal = document.getElementById('studentName').value.trim();
+      const classVal = document.getElementById('studentClass').value.trim() || 'VII';
+      if (!nameVal) {
+        alert("Silakan isi Nama Lengkap terlebih dahulu ya!");
+        return;
+      }
+      qIdx = 0;
+      userQuizAnswers = [];
+      document.getElementById('displayStudentName').textContent = `${nameVal} (${classVal})`;
+      document.getElementById('quizIntro').style.display = 'none';
+      document.getElementById('quizResult').style.display = 'none';
+      document.getElementById('quizArea').style.display = 'block';
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const item = quizQuestions[qIdx];
+      document.getElementById('quizProgress').textContent = `${qIdx + 1} / ${quizQuestions.length}`;
+      document.getElementById('quizQuestion').textContent = `${qIdx + 1}. ${item.q}`;
+
+      const optWrap = document.getElementById('quizOptions');
+      optWrap.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      item.opts.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<strong>${letters[i]}.</strong> ${optText}`;
+        btn.onclick = () => selectQuizAnswer(i);
+        optWrap.appendChild(btn);
+      });
+    }
+
+    function selectQuizAnswer(selectedIdx) {
+      userQuizAnswers.push(selectedIdx);
+      qIdx++;
+      if (qIdx < quizQuestions.length) {
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quizArea').style.display = 'none';
+      document.getElementById('quizResult').style.display = 'block';
+
+      const nameVal = document.getElementById('studentName').value.trim();
+      const classVal = document.getElementById('studentClass').value.trim() || 'VII';
+
+      let correctCount = 0;
+      const reviewList = document.getElementById('quizReviewList');
+      reviewList.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      quizQuestions.forEach((item, idx) => {
+        const uAns = userQuizAnswers[idx];
+        const isRight = uAns === item.ans;
+        if (isRight) correctCount++;
+
+        const card = document.createElement('div');
+        card.className = 'card-box';
+        card.style.marginBottom = '12px';
+        card.style.borderColor = isRight ? 'var(--success)' : 'var(--danger)';
+        card.innerHTML = `
+          <p style="margin-bottom:6px;"><strong>${idx + 1}. ${item.q}</strong></p>
+          <p style="margin-bottom:4px; color:${isRight ? '#065f46' : '#991b1b'};">
+            Jawabanmu: <strong>${letters[uAns]}. ${item.opts[uAns]}</strong> ${isRight ? '✅ (Benar)' : '❌ (Salah)'}
+          </p>
+          ${!isRight ? `<p style="margin-bottom:4px; color:#065f46;">Jawaban Benar: <strong>${letters[item.ans]}. ${item.opts[item.ans]}</strong></p>` : ''}
+          <p style="margin-bottom:0; font-size:0.95rem; color:#475569;"><em>Pembahasan: ${item.exp}</em></p>
+        `;
+        reviewList.appendChild(card);
+      });
+
+      const finalScore = correctCount * 10;
+      document.getElementById('resName').textContent = nameVal;
+      document.getElementById('resClass').textContent = classVal;
+      document.getElementById('resScore').textContent = finalScore;
+
+      let motiv = "";
+      if (finalScore >= 90) motiv = "🌟 Istimewa! Pemahamanmu tentang penjumlahan bilangan bulat sangat mantap!";
+      else if (finalScore >= 70) motiv = "👏 Bagus Sekali! Kamu sudah mencapai ketuntasan belajar. Pertahankan!";
+      else motiv = "💪 Tetap Semangat! Yuk baca kembali bagian Materi dan coba lagi agar nilaimu makin tinggi!";
+      document.getElementById('resMotivation').textContent = motiv;
+
+      const nowStr = new Date().toLocaleString('id-ID');
+      latestRecord = { nama: nameVal, kelas: classVal, skor: finalScore, tanggal: nowStr };
+      localStorage.setItem('mpi_latest_record', JSON.stringify(latestRecord));
+      updateLatestRecordCard();
+
+      // Kirim otomatis ke Google Apps Script jika URL sudah diatur guru
+      const scriptUrl = localStorage.getItem('mpi_script_url');
+      if (scriptUrl) {
+        document.getElementById('syncStatus').textContent = "⏳ Mengirim nilai ke Google Spreadsheet...";
+        fetch(scriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(latestRecord)
+        })
+        .then(() => {
+          document.getElementById('syncStatus').textContent = "✅ Nilai berhasil dikirim otomatis ke Google Spreadsheet guru!";
+        })
+        .catch(() => {
+          document.getElementById('syncStatus').textContent = "⚠️ Gagal kirim otomatis (periksa koneksi). Gunakan tombol Salin Hasil untuk mencatat manual.";
+        });
+      } else {
+        document.getElementById('syncStatus').textContent = "ℹ️ Klik 'Salin Hasil untuk Spreadsheet' lalu tempel di Google Spreadsheet kelas.";
+      }
+    }
+
+    function resetQuiz() {
+      document.getElementById('quizResult').style.display = 'none';
+      document.getElementById('quizIntro').style.display = 'block';
+    }
+
+    /* ================= REFLEKSI ================= */
+    function saveReflection() {
+      const r1 = document.getElementById('ref1').value.trim();
+      const r2 = document.getElementById('ref2').value.trim();
+      const r3 = document.getElementById('ref3').value;
+
+      if (!r1 || !r2) {
+        alert("Yuk isi pertanyaan refleksi nomor 1 dan 2 terlebih dahulu!");
+        return;
+      }
+
+      const out = document.getElementById('refOutput');
+      out.className = 'feedback-box show ok';
+      out.innerHTML = `✅ Terima kasih atas refleksimu!<br>
+        <strong>Ringkasan:</strong> Kamu telah mempelajari <em>"${r1}"</em>, paling menyukai bagian <em>"${r2}"</em>, dan tingkat pemahamanmu: <strong>${r3}</strong>.`;
+    }
+
+    /* ================= INTEGRASI GOOGLE & REKAP ================= */
+    function loadTeacherConfig() {
+      const docs = localStorage.getItem('mpi_docs_url');
+      const sheets = localStorage.getItem('mpi_sheets_url');
+      const script = localStorage.getItem('mpi_script_url');
+      const rec = localStorage.getItem('mpi_latest_record');
+
+      if (docs) {
+        document.getElementById('linkDocs').href = docs;
+        document.getElementById('cfgDocsUrl').value = docs;
+      }
+      if (sheets) {
+        document.getElementById('linkSheets').href = sheets;
+        document.getElementById('cfgSheetsUrl').value = sheets;
+      }
+      if (script) {
+        document.getElementById('cfgScriptUrl').value = script;
+      }
+      if (rec) {
+        latestRecord = JSON.parse(rec);
+        updateLatestRecordCard();
+      }
+    }
+
+    function saveTeacherConfig() {
+      const docs = document.getElementById('cfgDocsUrl').value.trim();
+      const sheets = document.getElementById('cfgSheetsUrl').value.trim();
+      const script = document.getElementById('cfgScriptUrl').value.trim();
+
+      if (docs) {
+        localStorage.setItem('mpi_docs_url', docs);
+        document.getElementById('linkDocs').href = docs;
+      }
+      if (sheets) {
+        localStorage.setItem('mpi_sheets_url', sheets);
+        document.getElementById('linkSheets').href = sheets;
+      }
+      if (script) {
+        localStorage.setItem('mpi_script_url', script);
+      }
+      document.getElementById('cfgMsg').textContent = "✅ Pengaturan tersimpan di browser!";
+      setTimeout(() => document.getElementById('cfgMsg').textContent = "", 3000);
+    }
+
+    function updateLatestRecordCard() {
+      if (!latestRecord) return;
+      document.getElementById('latestRecordText').innerHTML =
+        `<strong>Nama:</strong> ${latestRecord.nama} | <strong>Kelas:</strong> ${latestRecord.kelas} | <strong>Nilai:</strong> ${latestRecord.skor} | <strong>Waktu:</strong> ${latestRecord.tanggal}`;
+    }
+
+    function copyResultSummary() {
+      if (!latestRecord) {
+        alert("Belum ada nilai kuis untuk disalin. Kerjakan Kuis Evaluasi dulu ya!");
+        return;
+      }
+      const text = `${latestRecord.tanggal}\t${latestRecord.nama}\t${latestRecord.kelas}\t${latestRecord.skor}`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Hasil belajar berhasil disalin! Silakan buka Google Spreadsheet lalu tekan Tempel (Paste).");
+      });
+    }
+
+    loadTeacherConfig();
+  </script>
+</body>
+</html>
